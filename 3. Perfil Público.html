@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrum Training Hub - Perfil de Instructor</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 76px; /* Para navbar fijo */
+            background-color: #f8f9fa;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--secondary-color) !important;
+        }
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color), #1a5276);
+            color: white;
+            padding: 50px 0 30px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin-top: -75px;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--primary-color);
+        }
+        .profile-stats {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        .profile-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .certification-badge {
+            background-color: #e8f4fc;
+            border-left: 4px solid var(--secondary-color);
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 0 5px 5px 0;
+        }
+        .course-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .course-item:last-child {
+            border-bottom: none;
+        }
+        .private-profile-warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        .private-icon {
+            font-size: 4rem;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+        .contact-info {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 50px;
+        }
+        .btn-primary-custom {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        .btn-primary-custom:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+        .skill-tag {
+            display: inline-block;
+            background-color: #e8f4fc;
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 0 5px 8px 0;
+            font-size: 0.9rem;
+        }
+        .tab-content {
+            padding: 25px 0;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: transparent;
+            border-bottom: 3px solid var(--secondary-color);
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- =========================== -->
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <!-- =========================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-scroll me-2"></i>Scrum Training Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Inicio</a>
+                    </li>
+                    <!-- HU008: Lista de cursos -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="cursos.html"><i class="fas fa-graduation-cap me-1"></i>Cursos</a>
+                    </li>
+                    <!-- HU014: Noticias antiguas -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-newspaper me-1"></i>Noticias Antiguas</a>
+                    </li>
+                    <!-- HU015: Enlace directo a sección CSM -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#csm-section"><i class="fas fa-certificate me-1"></i>¿Qué es CSM?</a>
+                    </li>
+                </ul>
+                <!-- HU001/HU002: Acceso a perfiles -->
+                <div class="navbar-nav">
+                    <!-- HU002: Buscar perfiles -->
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>Perfiles
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="mi-perfil.html"><i class="fas fa-user me-2"></i>Mi Perfil</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-search me-2"></i>Buscar Perfiles</a></li>
+                        </ul>
+                    </div>
+                    <a class="btn btn-outline-light ms-2" href="#"><i class="fas fa-sign-out-alt me-1"></i>Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================== -->
+    <!-- ENCABEZADO DE PERFIL -->
+    <!-- HU002: Ver perfiles públicos -->
+    <!-- =========================== -->
+    <header class="profile-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center text-md-start">
+                    <!-- HU003: Foto oculta si perfil es privado -->
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <div class="col-md-9 text-center text-md-start">
+                    <h1 class="display-6 fw-bold mb-2" id="profileName">María González</h1>
+                    <p class="lead mb-3" id="profileTitle">Scrum Master Certificada & Trainer</p>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+                        <span class="badge bg-light text-dark">CSM</span>
+                        <span class="badge bg-light text-dark">CSPO</span>
+                        <span class="badge bg-light text-dark">Advanced SM</span>
+                        <span class="badge bg-light text-dark">PSM II</span>
+                        <!-- HU003/HU004: Indicador de privacidad -->
+                        <span class="badge bg-info" id="privacyBadge">
+                            <i class="fas fa-eye me-1"></i>Perfil Público
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- =========================== -->
+        <!-- HU003: PERFIL PRIVADO (Ejemplo alternativo) -->
+        <!-- Como miembro, quiero marcar mi perfil como privado -->
+        <!-- =========================== -->
+        <div class="row mb-4 d-none" id="privateProfileSection">
+            <div class="col-12">
+                <div class="private-profile-warning">
+                    <div class="private-icon">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <h3>Perfil Configurado como Privado</h3>
+                    <p class="lead">Este usuario ha configurado su perfil como privado.</p>
+                    <p>Según la configuración de privacidad, solo se muestra información básica.</p>
+                    <!-- HU003 Restricción: No debe mostrarse ningún dato más allá del nombre -->
+                    <div class="alert alert-secondary mt-4">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Configuración de privacidad activa:</strong> Foto, biografía, certificaciones y datos de contacto están ocultos.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================== -->
+        <!-- PERFIL PÚBLICO COMPLETO -->
+        <!-- HU002: Ver información completa del perfil -->
+        <!-- =========================== -->
+        <div class="row" id="publicProfileSection">
+            <!-- Columna izquierda: Información principal -->
+            <div class="col-lg-8">
+                <!-- Pestañas de navegación -->
+                <ul class="nav nav-tabs" id="profileTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="bio-tab" data-bs-toggle="tab" data-bs-target="#bio" type="button">
+                            <i class="fas fa-user-circle me-2"></i>Biografía
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="certs-tab" data-bs-toggle="tab" data-bs-target="#certs" type="button">
+                            <i class="fas fa-award me-2"></i>Certificaciones
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="courses-tab" data-bs-toggle="tab" data-bs-target="#courses" type="button">
+                            <i class="fas fa-chalkboard-teacher me-2"></i>Cursos Dictados
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="skills-tab" data-bs-toggle="tab" data-bs-target="#skills" type="button">
+                            <i class="fas fa-tools me-2"></i>Habilidades
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Contenido de las pestañas -->
+                <div class="tab-content" id="profileTabsContent">
+                    <!-- Pestaña 1: Biografía -->
+                    <div class="tab-pane fade show active" id="bio" role="tabpanel">
+                        <div class="profile-card">
+                            <h4 class="mb-4">Sobre mí</h4>
+                            <!-- HU002: Biografía pública -->
+                            <p class="lead">Scrum Master certificada con más de 8 años de experiencia liderando transformaciones ágiles en organizaciones de diversos sectores.</p>
+                            
+                            <p>Mi pasión es facilitar el crecimiento de equipos y organizaciones hacia la agilidad real, no solo la implementación de ceremonias. He trabajado con equipos distribuidos en 5 países diferentes, especializándome en entornos remotos y multiculturales.</p>
+                            
+                            <p>Como entrenadora, he certificado a más de 200 profesionales en metodologías ágiles, con un índice de satisfacción del 98% en mis cursos. Creo firmemente en el aprendizaje experiencial y en crear espacios seguros para la experimentación y el crecimiento.</p>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-briefcase text-primary me-2"></i>Experiencia Laboral</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2">
+                                            <strong>Lead Scrum Master</strong><br>
+                                            <small>TechSolutions Inc. • 2020 - Actualidad</small>
+                                        </li>
+                                        <li class="mb-2">
+                                            <strong>Agile Coach</strong><br>
+                                            <small>Banco Continental • 2017 - 2020</small>
+                                        </li>
+                                        <li>
+                                            <strong>Scrum Master</strong><br>
+                                            <small>Startup Ágil • 2015 - 2017</small>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-graduation-cap text-primary me-2"></i>Educación</h5>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2">
+                                            <strong>Maestría en Gestión de Proyectos</strong><br>
+                                            <small>Universidad Nacional • 2014</small>
+                                        </li>
+                                        <li>
+                                            <strong>Ingeniería de Sistemas</strong><br>
+                                            <small>Universidad de los Andes • 2012</small>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña 2: Certificaciones -->
+                    <div class="tab-pane fade" id="certs" role="tabpanel">
+                        <div class="profile-card">
+                            <h4 class="mb-4">Certificaciones y Credenciales</h4>
+                            
+                            <!-- HU002: Certificaciones públicas -->
+                            <div class="certification-badge">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="mb-1">Certified Scrum Master (CSM)</h5>
+                                        <p class="mb-0">Scrum Alliance • Expedición: Marzo 2017 • Renovación: Marzo 2025</p>
+                                    </div>
+                                    <span class="badge bg-success">Activa</span>
+                                </div>
+                            </div>
+                            
+                            <div class="certification-badge">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="mb-1">Certified Scrum Product Owner (CSPO)</h5>
+                                        <p class="mb-0">Scrum Alliance • Expedición: Agosto 2018</p>
+                                    </div>
+                                    <span class="badge bg-success">Activa</span>
+                                </div>
+                            </div>
+                            
+                            <div class="certification-badge">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="mb-1">Advanced Certified Scrum Master (A-CSM)</h5>
+                                        <p class="mb-0">Scrum Alliance • Expedición: Noviembre 2019</p>
+                                    </div>
+                                    <span class="badge bg-success">Activa</span>
+                                </div>
+                            </div>
+                            
+                            <div class="certification-badge">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="mb-1">Professional Scrum Master II (PSM II)</h5>
+                                        <p class="mb-0">Scrum.org • Expedición: Enero 2021</p>
+                                    </div>
+                                    <span class="badge bg-success">Activa</span>
+                                </div>
+                            </div>
+                            
+                            <div class="certification-badge">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="mb-1">SAFe 5 Scrum Master (SSM)</h5>
+                                        <p class="mb-0">Scaled Agile • Expedición: Junio 2022</p>
+                                    </div>
+                                    <span class="badge bg-success">Activa</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h5><i class="fas fa-medal text-primary me-2"></i>Logros Adicionales</h5>
+                                <ul>
+                                    <li>Speaker en Agile Conference Latam 2023</li>
+                                    <li>Autora de 3 artículos publicados en revistas especializadas</li>
+                                    <li>Mentora oficial del programa "Mujeres en Ágiles"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña 3: Cursos Dictados -->
+                    <div class="tab-pane fade" id="courses" role="tabpanel">
+                        <div class="profile-card">
+                            <h4 class="mb-4">Cursos y Eventos Dictados</h4>
+                            <p class="text-muted mb-4">Cursos que este instructor ha facilitado o está programado para facilitar.</p>
+                            
+                            <!-- HU011: Lista de cursos del instructor -->
+                            <div class="course-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5>Certified ScrumMaster (CSM)</h5>
+                                        <p class="mb-1">Curso de certificación oficial de 2 días</p>
+                                        <small class="text-muted"><i class="far fa-calendar me-1"></i>15-16 Enero 2026 • <i class="fas fa-globe-americas me-1"></i>En línea</small>
+                                    </div>
+                                    <a href="cursos.html" class="btn btn-outline-primary btn-sm">Ver Curso</a>
+                                </div>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5>Scrum con Kanban</h5>
+                                        <p class="mb-1">Combinando lo mejor de Scrum y Kanban</p>
+                                        <small class="text-muted"><i class="far fa-calendar me-1"></i>8-10 Junio 2026 • <i class="fas fa-globe-americas me-1"></i>En línea</small>
+                                    </div>
+                                    <a href="cursos.html" class="btn btn-outline-primary btn-sm">Ver Curso</a>
+                                </div>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5>Scrum para Equipos Remotos (Taller)</h5>
+                                        <p class="mb-1">Taller práctico de 1 día</p>
+                                        <small class="text-muted"><i class="far fa-calendar me-1"></i>22 Marzo 2026 • <i class="fas fa-building me-1"></i>Bogotá, Colombia</small>
+                                    </div>
+                                    <a href="cursos.html" class="btn btn-outline-primary btn-sm">Ver Curso</a>
+                                </div>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h5>Advanced Scrum Master</h5>
+                                        <p class="mb-1">Para Scrum Masters con experiencia</p>
+                                        <small class="text-muted"><i class="far fa-calendar me-1"></i>10-12 Marzo 2026 • <i class="fas fa-building me-1"></i>Buenos Aires, Argentina</small>
+                                    </div>
+                                    <a href="cursos.html" class="btn btn-outline-primary btn-sm">Ver Curso</a>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-chart-line me-2"></i>
+                                    <strong>Estadísticas:</strong> Este instructor ha dictado 24 cursos en los últimos 2 años con una calificación promedio de 4.9/5.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña 4: Habilidades -->
+                    <div class="tab-pane fade" id="skills" role="tabpanel">
+                        <div class="profile-card">
+                            <h4 class="mb-4">Habilidades y Competencias</h4>
+                            
+                            <h5 class="mt-4"><i class="fas fa-comments text-primary me-2"></i>Facilitación y Coaching</h5>
+                            <div class="mb-4">
+                                <span class="skill-tag">Facilitación de Sprint Retrospectives</span>
+                                <span class="skill-tag">Coaching de Equipos Ágiles</span>
+                                <span class="skill-tag">Resolución de Conflictos</span>
+                                <span class="skill-tag">Mentoring</span>
+                                <span class="skill-tag">Feedback Constructivo</span>
+                            </div>
+                            
+                            <h5><i class="fas fa-tasks text-primary me-2"></i>Metodologías Ágiles</h5>
+                            <div class="mb-4">
+                                <span class="skill-tag">Scrum Framework</span>
+                                <span class="skill-tag">Kanban</span>
+                                <span class="skill-tag">Scrumban</span>
+                                <span class="skill-tag">SAFe</span>
+                                <span class="skill-tag">Lean</span>
+                            </div>
+                            
+                            <h5><i class="fas fa-laptop-code text-primary me-2"></i>Herramientas Técnicas</h5>
+                            <div class="mb-4">
+                                <span class="skill-tag">Jira</span>
+                                <span class="skill-tag">Confluence</span>
+                                <span class="skill-tag">Miro</span>
+                                <span class="skill-tag">Trello</span>
+                                <span class="skill-tag">Azure DevOps</span>
+                            </div>
+                            
+                            <h5><i class="fas fa-language text-primary me-2"></i>Idiomas</h5>
+                            <div>
+                                <span class="skill-tag">Español (Nativo)</span>
+                                <span class="skill-tag">Inglés (Avanzado C1)</span>
+                                <span class="skill-tag">Portugués (Intermedio B1)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna derecha: Información de contacto y estadísticas -->
+            <div class="col-lg-4">
+                <!-- HU002: Restricción - No mostrar información privada -->
+                <div class="profile-stats">
+                    <h5 class="mb-4"><i class="fas fa-chart-bar text-primary me-2"></i>Estadísticas del Perfil</h5>
+                    <div class="row text-center">
+                        <div class="col-6 mb-3">
+                            <div class="display-6 fw-bold text-primary">24</div>
+                            <small>Cursos Dictados</small>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <div class="display-6 fw-bold text-primary">4.9</div>
+                            <small>Calificación Promedio</small>
+                        </div>
+                        <div class="col-6">
+                            <div class="display-6 fw-bold text-primary">8</div>
+                            <small>Años de Experiencia</small>
+                        </div>
+                        <div class="col-6">
+                            <div class="display-6 fw-bold text-primary">200+</div>
+                            <small>Profesionales Certificados</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HU004: Información de contacto (correo puede estar oculto) -->
+                <div class="profile-card">
+                    <h5 class="mb-4"><i class="fas fa-address-card text-primary me-2"></i>Información de Contacto</h5>
+                    
+                    <!-- HU004: Correo electrónico (puede estar oculto) -->
+                    <div class="contact-item mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-envelope text-muted me-3" style="width: 20px;"></i>
+                            <div>
+                                <small class="text-muted d-block">Correo Electrónico</small>
+                                <!-- HU004: Mostrar u ocultar según configuración -->
+                                <span id="emailDisplay" class="fw-bold">maria.gonzalez@email.com</span>
+                                <!-- HU004: Indicador de privacidad del correo -->
+                                <span class="badge bg-secondary ms-2 d-none" id="emailPrivateBadge">
+                                    <i class="fas fa-lock me-1"></i>Privado
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-map-marker-alt text-muted me-3" style="width: 20px;"></i>
+                            <div>
+                                <small class="text-muted d-block">Ubicación</small>
+                                <span class="fw-bold">Bogotá, Colombia</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-calendar-alt text-muted me-3" style="width: 20px;"></i>
+                            <div>
+                                <small class="text-muted d-block">Miembro desde</small>
+                                <span class="fw-bold">Marzo 2017</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-clock text-muted me-3" style="width: 20px;"></i>
+                            <div>
+                                <small class="text-muted d-block">Última actividad</small>
+                                <span class="fw-bold">Hace 2 días</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- HU004: Restricción - El correo no debe mostrarse en perfiles públicos si está privado -->
+                    <div class="alert alert-warning mt-4 d-none" id="emailPrivacyAlert">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <small>El usuario ha configurado su correo electrónico como privado. No se muestra en este perfil público.</small>
+                    </div>
+                </div>
+
+                <!-- HU002: Enlace para ver todos los perfiles -->
+                <div class="profile-card mt-4">
+                    <h5 class="mb-3"><i class="fas fa-users text-primary me-2"></i>Explorar Más Perfiles</h5>
+                    <p class="small">Descubre otros profesionales ágiles en nuestra comunidad.</p>
+                    <a href="#" class="btn btn-outline-primary w-100 mb-2">
+                        <i class="fas fa-search me-2"></i>Buscar Perfiles
+                    </a>
+                    <a href="cursos.html" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-graduation-cap me-2"></i>Ver Todos los Cursos
+                    </a>
+                </div>
+                
+                <!-- HU003: Ejemplo de perfil privado (simulación) -->
+                <div class="profile-card mt-4">
+                    <h5 class="mb-3"><i class="fas fa-user-shield text-primary me-2"></i>Configuración de Privacidad</h5>
+                    <p class="small">Este es un ejemplo de un perfil público. Los usuarios pueden configurar su privacidad.</p>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-sm btn-outline-info" id="togglePrivacyDemo">
+                            <i class="fas fa-eye-slash me-2"></i>Ver Ejemplo de Perfil Privado
+                        </button>
+                        <button class="btn btn-sm btn-outline-warning d-none" id="togglePublicDemo">
+                            <i class="fas fa-eye me-2"></i>Volver a Perfil Público
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================== -->
+    <!-- PIE DE PÁGINA -->
+    <!-- =========================== -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Scrum Training Hub</h5>
+                    <p>Plataforma líder en certificaciones ágiles para profesionales latinoamericanos.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Navegación</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light text-decoration-none">Inicio</a></li>
+                        <li><a href="cursos.html" class="text-light text-decoration-none">Cursos</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Perfiles</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Privacidad</h5>
+                    <ul class="list-unstyled">
+                        <!-- HU003/HU004: Enlaces a configuración de privacidad -->
+                        <li><a href="mi-perfil.html#privacy" class="text-light text-decoration-none">
+                            <i class="fas fa-user-shield me-1"></i>Configurar Privacidad
+                        </a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Política de Datos</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Términos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p>&copy; 2025 Scrum Training Hub. Todos los derechos reservados.</p>
+                <!-- HU002: Información sobre perfiles públicos -->
+                <p class="mb-0">
+                    <small><i class="fas fa-info-circle me-1"></i>Los perfiles muestran solo información pública configurada por cada usuario</small>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ===========================
+        // HU003/HU004: Demo de configuración de privacidad
+        // ===========================
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePrivacyBtn = document.getElementById('togglePrivacyDemo');
+            const togglePublicBtn = document.getElementById('togglePublicDemo');
+            const privateProfileSection = document.getElementById('privateProfileSection');
+            const publicProfileSection = document.getElementById('publicProfileSection');
+            const privacyBadge = document.getElementById('privacyBadge');
+            const emailDisplay = document.getElementById('emailDisplay');
+            const emailPrivateBadge = document.getElementById('emailPrivateBadge');
+            const emailPrivacyAlert = document.getElementById('emailPrivacyAlert');
+            
+            // HU003: Demo de perfil privado
+            togglePrivacyBtn.addEventListener('click', function() {
+                // Ocultar perfil público, mostrar perfil privado
+                publicProfileSection.classList.add('d-none');
+                privateProfileSection.classList.remove('d-none');
+                
+                // Actualizar badge
+                privacyBadge.innerHTML = '<i class="fas fa-lock me-1"></i>Perfil Privado';
+                privacyBadge.className = 'badge bg-warning';
+                
+                // Mostrar/Ocultar botones
+                togglePrivacyBtn.classList.add('d-none');
+                togglePublicBtn.classList.remove('d-none');
+                
+                // HU003: Mostrar mensaje de confirmación
+                alert('HU003: Perfil Privado Activado\n\n' +
+                      'Como miembro del sitio, quiero marcar mi perfil como privado para que solo aparezca mi nombre.\n\n' +
+                      'Restricción: No debe mostrarse ningún dato más allá del nombre.');
+            });
+            
+            // HU003: Volver a perfil público
+            togglePublicBtn.addEventListener('click', function() {
+                // Ocultar perfil privado, mostrar perfil público
+                privateProfileSection.classList.add('d-none');
+                publicProfileSection.classList.remove('d-none');
+                
+                // Actualizar badge
+                privacyBadge.innerHTML = '<i class="fas fa-eye me-1"></i>Perfil Público';
+                privacyBadge.className = 'badge bg-info';
+                
+                // Mostrar/Ocultar botones
+                togglePublicBtn.classList.add('d-none');
+                togglePrivacyBtn.classList.remove('d-none');
+            });
+            
+            // HU004: Demo de correo privado
+            const toggleEmailPrivacy = document.createElement('button');
+            toggleEmailPrivacy.className = 'btn btn-sm btn-outline-secondary mt-2';
+            toggleEmailPrivacy.innerHTML = '<i class="fas fa-lock me-1"></i>Alternar Privacidad del Correo';
+            document.querySelector('.contact-item:first-child').appendChild(toggleEmailPrivacy);
+            
+            let emailIsPrivate = false;
+            
+            toggleEmailPrivacy.addEventListener('click', function() {
+                emailIsPrivate = !emailIsPrivate;
+                
+                if(emailIsPrivate) {
+                    // HU004: Ocultar correo
+                    emailDisplay.textContent = '***************@email.com';
+                    emailPrivateBadge.classList.remove('d-none');
+                    emailPrivacyAlert.classList.remove('d-none');
+                    toggleEmailPrivacy.innerHTML = '<i class="fas fa-unlock me-1"></i>Mostrar Correo';
+                    
+                    alert('HU004: Correo Marcado como Privado\n\n' +
+                          'Como miembro del sitio, quiero marcar mi dirección de correo como privada.\n\n' +
+                          'Restricción: El correo no debe mostrarse en búsquedas ni perfiles públicos.');
+                } else {
+                    // HU004: Mostrar correo
+                    emailDisplay.textContent = 'maria.gonzalez@email.com';
+                    emailPrivateBadge.classList.add('d-none');
+                    emailPrivacyAlert.classList.add('d-none');
+                    toggleEmailPrivacy.innerHTML = '<i class="fas fa-lock me-1"></i>Ocultar Correo';
+                }
+            });
+            
+            // ===========================
+            // HU002: Simulación de búsqueda de perfiles
+            // ===========================
+            const searchProfilesLink = document.querySelector('a[href="#"]');
+            if(searchProfilesLink && searchProfilesLink.textContent.includes('Buscar Perfiles')) {
+                searchProfilesLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('HU002: Búsqueda de Perfiles\n\n' +
+                          'Como miembro del sitio, quiero ver los perfiles de otros miembros.\n\n' +
+                          'Restricción: Solo se muestran los perfiles públicos. No se mostrará información privada.');
+                });
+            }
+            
+            // ===========================
+            // HU011: Confirmar que venimos desde un curso
+            // ===========================
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromCourse = urlParams.get('fromCourse');
+            
+            if(fromCourse) {
+                console.log('HU011: Este perfil se cargó desde un curso específico');
+                // Podríamos resaltar el curso relacionado o mostrar un mensaje
+            }
+        });
+    </script>
+</body>
+</html>

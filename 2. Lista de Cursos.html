@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrum Training Hub - Cursos y Eventos</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 76px; /* Para navbar fijo */
+            background-color: #f8f9fa;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--secondary-color) !important;
+        }
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), #1a5276);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+        .course-card {
+            transition: transform 0.3s;
+            height: 100%;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .badge-online {
+            background-color: #2ecc71;
+        }
+        .badge-presencial {
+            background-color: #3498db;
+        }
+        .badge-hybrid {
+            background-color: #9b59b6;
+        }
+        .instructor-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .instructor-link:hover {
+            text-decoration: underline;
+            color: #2980b9;
+        }
+        .filter-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .pagination-custom .page-link {
+            color: var(--secondary-color);
+        }
+        .pagination-custom .page-item.active .page-link {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 50px;
+        }
+        .btn-primary-custom {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        .btn-primary-custom:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <!-- =========================== -->
+    <!-- NAVEGACIÓN PRINCIPAL -->
+    <!-- =========================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-scroll me-2"></i>Scrum Training Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Inicio</a>
+                    </li>
+                    <!-- HU008: Lista de cursos (PÁGINA ACTUAL) -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cursos.html"><i class="fas fa-graduation-cap me-1"></i>Cursos</a>
+                    </li>
+                    <!-- HU014: Noticias antiguas -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-newspaper me-1"></i>Noticias Antiguas</a>
+                    </li>
+                    <!-- HU015: Enlace directo a sección CSM -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#csm-section"><i class="fas fa-certificate me-1"></i>¿Qué es CSM?</a>
+                    </li>
+                </ul>
+                <!-- HU001/HU002: Acceso a perfiles -->
+                <div class="navbar-nav">
+                    <a class="nav-link" href="#"><i class="fas fa-user-circle me-1"></i>Mi Perfil</a>
+                    <a class="btn btn-outline-light ms-2" href="#"><i class="fas fa-sign-out-alt me-1"></i>Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================== -->
+    <!-- ENCABEZADO DE PÁGINA -->
+    <!-- =========================== -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold mb-3"><i class="fas fa-graduation-cap me-3"></i>Cursos y Eventos</h1>
+            <p class="lead">Encuentra la certificación perfecta para tu crecimiento profesional</p>
+            <!-- HU008: Indicador de que solo muestra cursos futuros -->
+            <div class="alert alert-light d-inline-flex align-items-center mt-3" role="alert">
+                <i class="fas fa-info-circle me-2"></i>
+                <span>Mostrando únicamente cursos con fechas futuras</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- =========================== -->
+        <!-- HU010: BÚSQUEDA AVANZADA -->
+        <!-- Como visitante, quiero búsqueda avanzada con criterios -->
+        <!-- =========================== -->
+        <section class="filter-section">
+            <h3 class="mb-4"><i class="fas fa-filter text-primary me-2"></i>Búsqueda Avanzada</h3>
+            
+            <form id="searchForm">
+                <div class="row g-3">
+                    <!-- HU010: Filtro por tipo -->
+                    <div class="col-md-3">
+                        <label for="courseType" class="form-label">Tipo de Curso</label>
+                        <select class="form-select" id="courseType">
+                            <option value="">Todos los tipos</option>
+                            <option value="csm">CSM - Scrum Master</option>
+                            <option value="cspo">CSPO - Product Owner</option>
+                            <option value="advanced">Avanzados</option>
+                            <option value="workshop">Talleres</option>
+                        </select>
+                    </div>
+                    
+                    <!-- HU010: Filtro por fecha -->
+                    <div class="col-md-3">
+                        <label for="dateFilter" class="form-label">Fecha</label>
+                        <select class="form-select" id="dateFilter">
+                            <option value="">Cualquier fecha</option>
+                            <option value="month">Próximo mes</option>
+                            <option value="quarter">Próximo trimestre</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025 (Restante)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- HU010: Filtro por país -->
+                    <div class="col-md-3">
+                        <label for="countryFilter" class="form-label">País</label>
+                        <select class="form-select" id="countryFilter">
+                            <option value="">Todos los países</option>
+                            <option value="colombia">Colombia</option>
+                            <option value="mexico">México</option>
+                            <option value="argentina">Argentina</option>
+                            <option value="chile">Chile</option>
+                            <option value="peru">Perú</option>
+                            <option value="online">En línea (Global)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- HU010: Filtro por modalidad -->
+                    <div class="col-md-3">
+                        <label for="modalityFilter" class="form-label">Modalidad</label>
+                        <select class="form-select" id="modalityFilter">
+                            <option value="">Todas las modalidades</option>
+                            <option value="online">En línea</option>
+                            <option value="presencial">Presencial</option>
+                            <option value="hibrido">Híbrido</option>
+                        </select>
+                    </div>
+                    
+                    <!-- HU010: Filtro por formador (instructor) -->
+                    <div class="col-md-6">
+                        <label for="instructorFilter" class="form-label">Instructor/Formador</label>
+                        <input type="text" class="form-control" id="instructorFilter" placeholder="Buscar por nombre de instructor">
+                    </div>
+                    
+                    <!-- HU010 Filtro por categoría -->
+                    <div class="col-md-6">
+                        <label for="categoryFilter" class="form-label">Categoría</label>
+                        <select class="form-select" id="categoryFilter">
+                            <option value="">Todas las categorías</option>
+                            <option value="beginner">Principiante</option>
+                            <option value="intermediate">Intermedio</option>
+                            <option value="advanced">Avanzado</option>
+                            <option value="leadership">Liderazgo</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-12 d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary" id="resetFilters">
+                            <i class="fas fa-redo me-1"></i>Limpiar Filtros
+                        </button>
+                        <button type="submit" class="btn btn-primary-custom">
+                            <i class="fas fa-search me-1"></i>Buscar Cursos
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- HU010: Restricción - Debe ser responsiva y no afectar rendimiento -->
+                <div class="mt-3 text-muted">
+                    <small><i class="fas fa-mobile-alt me-1"></i>Los filtros se adaptan automáticamente a tu dispositivo</small>
+                </div>
+            </form>
+        </section>
+
+        <!-- =========================== -->
+        <!-- HU008: LISTA DE CURSOS -->
+        <!-- Como visitante, quiero ver lista de próximos cursos con paginación -->
+        <!-- =========================== -->
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3><i class="fas fa-list-alt text-primary me-2"></i>Próximos Cursos Disponibles</h3>
+                <span class="badge bg-primary">12 cursos encontrados</span>
+            </div>
+            
+            <!-- HU008: Lista de cursos -->
+            <div class="row g-4" id="coursesList">
+                <!-- Curso 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card course-card">
+                        <div class="card-header bg-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-light text-dark">CSM</span>
+                                <small><i class="far fa-calendar me-1"></i>15-16 Ene 2026</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Certified ScrumMaster (CSM)</h5>
+                            <p class="card-text">Certificación oficial de 2 días. Aprende los fundamentos de Scrum y prepárate para el examen.</p>
+                            
+                            <div class="mb-3">
+                                <span class="badge badge-online">En línea</span>
+                                <span class="badge bg-info ms-2">16 Horas</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <!-- HU011: Enlace al perfil del instructor -->
+                                <p class="mb-1"><strong>Instructor:</strong> 
+                                    <a href="perfil-instructor.html?id=1" class="instructor-link">
+                                        <i class="fas fa-user-tie me-1"></i>María González
+                                    </a>
+                                </p>
+                                <p class="mb-1"><strong>País:</strong> <span class="badge bg-secondary">Colombia</span></p>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="price-tag">$450 USD</div>
+                                <a href="#" class="btn btn-primary-custom btn-sm">Más información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Curso 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card course-card">
+                        <div class="card-header bg-success text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-light text-dark">CSPO</span>
+                                <small><i class="far fa-calendar me-1"></i>22-23 Feb 2026</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Certified Scrum Product Owner</h5>
+                            <p class="card-text">Enfocado en la gestión de productos y maximización del valor entregado.</p>
+                            
+                            <div class="mb-3">
+                                <span class="badge badge-presencial">Presencial</span>
+                                <span class="badge bg-info ms-2">14 Horas</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <!-- HU011: Enlace al perfil del instructor -->
+                                <p class="mb-1"><strong>Instructor:</strong> 
+                                    <a href="perfil-instructor.html?id=2" class="instructor-link">
+                                        <i class="fas fa-user-tie me-1"></i>Carlos Rodríguez
+                                    </a>
+                                </p>
+                                <p class="mb-1"><strong>País:</strong> <span class="badge bg-secondary">México</span></p>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="price-tag">$520 USD</div>
+                                <a href="#" class="btn btn-primary-custom btn-sm">Más información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Curso 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card course-card">
+                        <div class="card-header bg-warning text-dark">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-dark text-light">Avanzado</span>
+                                <small><i class="far fa-calendar me-1"></i>10-12 Mar 2026</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Advanced Scrum Master</h5>
+                            <p class="card-text">Para Scrum Masters con experiencia que buscan técnicas avanzadas de facilitación.</p>
+                            
+                            <div class="mb-3">
+                                <span class="badge badge-hybrid">Híbrido</span>
+                                <span class="badge bg-info ms-2">24 Horas</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <!-- HU011: Enlace al perfil del instructor -->
+                                <p class="mb-1"><strong>Instructor:</strong> 
+                                    <a href="perfil-instructor.html?id=3" class="instructor-link">
+                                        <i class="fas fa-user-tie me-1"></i>Ana Martínez
+                                    </a>
+                                </p>
+                                <p class="mb-1"><strong>País:</strong> <span class="badge bg-secondary">Argentina</span></p>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="price-tag">$650 USD</div>
+                                <a href="#" class="btn btn-primary-custom btn-sm">Más información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Curso 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card course-card">
+                        <div class="card-header bg-info text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-light text-dark">Taller</span>
+                                <small><i class="far fa-calendar me-1"></i>5 Abr 2026</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Scrum para Equipos Remotos</h5>
+                            <p class="card-text">Taller práctico para implementar Scrum efectivamente en entornos distribuidos.</p>
+                            
+                            <div class="mb-3">
+                                <span class="badge badge-online">En línea</span>
+                                <span class="badge bg-info ms-2">8 Horas</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <!-- HU011: Enlace al perfil del instructor -->
+                                <p class="mb-1"><strong>Instructor:</strong> 
+                                    <a href="perfil-instructor.html?id=4" class="instructor-link">
+                                        <i class="fas fa-user-tie me-1"></i>David López
+                                    </a>
+                                </p>
+                                <p class="mb-1"><strong>País:</strong> <span class="badge bg-secondary">En línea</span></p>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="price-tag">$280 USD</div>
+                                <a href="#" class="btn btn-primary-custom btn-sm">Más información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Curso 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card course-card">
+                        <div class="card-header bg-secondary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-light text-dark">CSM</span>
+                                <small><i class="far fa-calendar me-1"></i>18-19 May 2026</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">CSM Intensivo Fin de Semana</h5>
+                            <p class="card-text">Certificación completa en un solo fin de semana. Ideal para profesionales ocupados.</p>
+                            
+                            <div class="mb-3">
+                                <span class="badge badge-presencial">Presencial</span>
+                                <span class="badge bg-info ms-2">16 Horas</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <!-- HU011: Enlace al perfil del instructor -->
+                                <p class="mb-1"><strong>Instructor:</strong> 
+                                    <a href="perfil-instructor.html?id=5" class="instructor-link">
+                                        <i class="fas fa-user-tie me-1"></i>Steven Johnson
+                                    </a>
+                                </p>
+                                <p class="mb-1"><strong>País:</strong> <span class="badge bg-secondary">Chile</span></p>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="price-tag">$490 USD</div>
+                                <a href="#" class="btn btn-primary-custom btn-sm">Más información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Curso 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card course-card">
+                        <div class="card-header bg-danger text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-light text-dark">Especialización</span>
+                                <small><i class="far fa-calendar me-1"></i>8-10 Jun 2026</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Scrum con Kanban</h5>
+                            <p class="card-text">Combina lo mejor de Scrum y Kanban para flujos de trabajo más eficientes.</p>
+                            
+                            <div class="mb-3">
+                                <span class="badge badge-online">En línea</span>
+                                <span class="badge bg-info ms-2">20 Horas</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <!-- HU011: Enlace al perfil del instructor -->
+                                <p class="mb-1"><strong>Instructor:</strong> 
+                                    <a href="perfil-instructor.html?id=1" class="instructor-link">
+                                        <i class="fas fa-user-tie me-1"></i>María González
+                                    </a>
+                                </p>
+                                <p class="mb-1"><strong>País:</strong> <span class="badge bg-secondary">Perú</span></p>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <div class="price-tag">$580 USD</div>
+                                <a href="#" class="btn btn-primary-custom btn-sm">Más información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HU008: PAGINACIÓN -->
+            <!-- Como visitante, quiero poder paginar los cursos -->
+            <!-- HU008 Restricción: Paginación obligatoria si supera 10 items -->
+            <nav aria-label="Navegación de cursos" class="mt-5">
+                <ul class="pagination justify-content-center pagination-custom">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+                <div class="text-center text-muted mt-2">
+                    <small>Mostrando 6 de 12 cursos totales</small>
+                </div>
+            </nav>
+            
+            <!-- HU008: Restricciones -->
+            <div class="alert alert-info mt-4">
+                <div class="d-flex">
+                    <i class="fas fa-database me-3 fs-4"></i>
+                    <div>
+                        <h6 class="alert-heading">Información de los cursos</h6>
+                        <p class="mb-0">Todos los datos de cursos provienen de la base de datos oficial del sistema y solo muestran cursos con fechas futuras.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- =========================== -->
+        <!-- HU005/HU006/HU007: CREAR/EDITAR/ELIMINAR CURSO (Para formadores) -->
+        <!-- Link para formadores autenticados -->
+        <!-- =========================== -->
+        <div class="card border-primary mb-5">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>¿Eres Formador?</h5>
+            </div>
+            <div class="card-body">
+                <p>Si eres formador certificado, puedes publicar tus propios cursos y eventos en nuestra plataforma.</p>
+                <!-- HU005/HU006/HU007: Solo formadores autenticados pueden crear -->
+                <a href="panel-formador.html" class="btn btn-primary-custom">
+                    <i class="fas fa-chalkboard-teacher me-2"></i>Acceder al Panel de Formador
+                </a>
+                <small class="text-muted d-block mt-2">* Requiere autenticación y permisos de formador</small>
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================== -->
+    <!-- PIE DE PÁGINA -->
+    <!-- =========================== -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Scrum Training Hub</h5>
+                    <p>Plataforma líder en certificaciones ágiles para profesionales latinoamericanos.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Navegación</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light text-decoration-none">Inicio</a></li>
+                        <li><a href="cursos.html" class="text-light text-decoration-none">Cursos</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Noticias Antiguas</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Soporte</h5>
+                    <ul class="list-unstyled">
+                        <!-- Sección pertenece a funcionalidad general (no asignada a HU específica) -->
+                        <li><a href="recuperar-contrasena.html" class="text-light text-decoration-none">
+                            <i class="fas fa-key me-1"></i>Recuperar Contraseña
+                        </a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Preguntas Frecuentes</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p>&copy; 2025 Scrum Training Hub. Todos los derechos reservados.</p>
+                <p class="mb-0">
+                    <!-- HU008: Información sobre paginación -->
+                    <small><i class="fas fa-info-circle me-1"></i>La paginación se activa automáticamente al superar 10 cursos</small>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ===========================
+        // HU010: Funcionalidad de filtros
+        // ===========================
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchForm = document.getElementById('searchForm');
+            const resetFilters = document.getElementById('resetFilters');
+            const coursesList = document.getElementById('coursesList');
+            
+            // Simular búsqueda con filtros
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Obtener valores de filtros
+                const courseType = document.getElementById('courseType').value;
+                const dateFilter = document.getElementById('dateFilter').value;
+                const countryFilter = document.getElementById('countryFilter').value;
+                const modalityFilter = document.getElementById('modalityFilter').value;
+                const instructorFilter = document.getElementById('instructorFilter').value;
+                const categoryFilter = document.getElementById('categoryFilter').value;
+                
+                // HU010: Mostrar mensaje de búsqueda
+                alert(`Búsqueda realizada con criterios:\n` +
+                      `Tipo: ${courseType || 'Todos'}\n` +
+                      `Fecha: ${dateFilter || 'Cualquiera'}\n` +
+                      `País: ${countryFilter || 'Todos'}\n` +
+                      `Modalidad: ${modalityFilter || 'Todas'}\n` +
+                      `Instructor: ${instructorFilter || 'Cualquiera'}\n` +
+                      `Categoría: ${categoryFilter || 'Todas'}`);
+                
+                // En una implementación real, aquí se haría una petición al servidor
+                // y se actualizaría coursesList con los resultados
+            });
+            
+            // Limpiar filtros
+            resetFilters.addEventListener('click', function() {
+                document.getElementById('courseType').value = '';
+                document.getElementById('dateFilter').value = '';
+                document.getElementById('countryFilter').value = '';
+                document.getElementById('modalityFilter').value = '';
+                document.getElementById('instructorFilter').value = '';
+                document.getElementById('categoryFilter').value = '';
+                
+                // HU010: Restablecer vista completa
+                alert('Filtros limpiados. Mostrando todos los cursos disponibles.');
+            });
+            
+            // ===========================
+            // HU011: Simular carga de perfil de instructor
+            // ===========================
+            const instructorLinks = document.querySelectorAll('.instructor-link');
+            instructorLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // En una implementación real, esto redirigiría a la página del perfil
+                    console.log(`Redirigiendo al perfil del instructor: ${this.textContent.trim()}`);
+                    
+                    // HU011: Criterio de aceptación - Redirección correcta
+                    // En este prototipo, mostramos un mensaje
+                    if(!this.getAttribute('href').includes('perfil-instructor.html')) {
+                        e.preventDefault();
+                        alert(`En una implementación completa, serías redirigido al perfil público del instructor.\n\n` +
+                              `HU011: Como visitante, cuando veo un curso quiero poder hacer clic en el nombre del entrenador y ser llevado al perfil del entrenador.`);
+                    }
+                });
+            });
+            
+            // ===========================
+            // HU008: Simulación de paginación
+            // ===========================
+            const paginationLinks = document.querySelectorAll('.pagination .page-link');
+            paginationLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if(this.parentElement.classList.contains('disabled') || 
+                       this.parentElement.classList.contains('active')) {
+                        e.preventDefault();
+                        return;
+                    }
+                    
+                    const pageNum = this.textContent.trim();
+                    if(pageNum) {
+                        e.preventDefault();
+                        alert(`HU008: Paginación - En una implementación completa, se cargaría la página ${pageNum} de cursos.\n\n` +
+                              `Restricción: La paginación es obligatoria cuando hay más de 10 cursos.`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
